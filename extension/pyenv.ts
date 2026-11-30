@@ -626,7 +626,7 @@ export class PythonEnvironmentManager extends DisposableContext {
       return undefined;
     }
 
-    // Try the conda/pixi layout first: <override>/share/max/modular.cfg
+    // If we don't have a pyvenv.cfg, try the conda/pixi layout first
     if (!(await this.hasPyvenvCfg(overridePath))) {
       const sdk = await this.createSDKFromCondaLayout(
         SDKKind.Custom,
@@ -651,7 +651,7 @@ export class PythonEnvironmentManager extends DisposableContext {
     }
 
     this.logger.error(
-      `Override path '${overridePath}' contains neither a 'share/max/modular.cfg' file nor a 'lib/python*' directory.`,
+      `Override path '${overridePath}' has a 'pyvenv.cfg' but not a 'lib/python*' directory.`,
     );
     this.overridePathState = 'invalid';
     return undefined;
@@ -740,7 +740,7 @@ export class PythonEnvironmentManager extends DisposableContext {
   }
 
   /// Attempt to load a Mojo SDK from a workspace-local pixi environment
-  /// (`<workspace>/.pixi/envs/*` containing `share/max/modular.cfg`).
+  /// (`<workspace>/.pixi/envs/*` containing `bin/mojo`).
   /// Caller is responsible for gating on `mojo.preferWorkspaceEnv` and
   /// ensuring workspace folders are present.
   private async tryGetPixiSDK(
@@ -897,7 +897,7 @@ export class PythonEnvironmentManager extends DisposableContext {
     // createFileSystemWatcher tolerates patterns whose directories don't
     // yet exist — the watcher fires whenever any matching path appears.
     const pixiWatcher = vscode.workspace.createFileSystemWatcher(
-      '**/.pixi/envs/*/share/max/modular.cfg',
+      '**/.pixi/envs/*/bin/mojo',
     );
     const uvWatcher =
       vscode.workspace.createFileSystemWatcher('**/.venv/bin/mojo');

@@ -170,9 +170,9 @@ export class SDKStatusBar implements vscode.Disposable {
         "Couldn't find a Mojo SDK. The extension looked for, in order:\n\n" +
           '1. The `mojo.sdk.path` override setting\n' +
           '2. The monorepo `.derived/` SDK\n' +
-          '3. A workspace-local env: `.pixi/envs/*` containing ' +
-          '`share/max/modular.cfg` (`pixi add mojo`), then `.venv/` ' +
-          'containing `bin/mojo` (`uv pip install modular`)\n' +
+          '3. A workspace-local env: `.pixi/envs/*` with ' +
+          '`bin/mojo` (`pixi add mojo`), then `.venv/` ' +
+          'containing `bin/mojo` (`uv pip install mojo`)\n' +
           '4. The active Python interpreter\n\n' +
           'Click to view logs.',
       );
