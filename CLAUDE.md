@@ -25,7 +25,7 @@ debugger integration, and Mojo SDK detection for various install types.
   There is no intermediary node process.
 - **SDK detection** (`extension/pyenv.ts:PythonEnvironmentManager`):
   priority order is `mojo.sdk.path` override → monorepo `.derived/` →
-  workspace-local env (`.pixi/envs/*/share/max/modular.cfg` or
+  workspace-local env (`.pixi/envs/*/bin/mojo` or
   `.venv/bin/mojo`) → Python extension's active interpreter. The
   workspace-env step is gated on `mojo.preferWorkspaceEnv` (default
   `true`; the deprecated `mojo.preferPixiEnv` is honored as a fallback
@@ -91,7 +91,7 @@ of a snapshot from many months ago — `pixi update` inside
 
 ## File layout
 
-```
+```text
 extension/                  # All TypeScript source
 ├── extension.ts            # Activation entry point
 ├── pyenv.ts                # SDK detection
