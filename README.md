@@ -54,8 +54,7 @@ different SDKs.
 The value must be an absolute path to an environment root:
 
 - **For pixi or conda installs**, point to the environment root that contains
-  `share/max/modular.cfg` — for example,
-  `/path/to/workspace/.pixi/envs/default`.
+  `bin/mojo` — for example, `/path/to/workspace/.pixi/envs/default`.
 - **For wheel installs**, point to the environment root that contains
   `bin/mojo` and `lib/python*/site-packages/modular/` — for example,
   `/path/to/.venv`.
